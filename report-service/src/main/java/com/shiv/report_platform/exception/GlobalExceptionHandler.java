@@ -19,4 +19,17 @@ public class GlobalExceptionHandler  extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
+    @ExceptionHandler(ExportUnavailableException.class)
+    public ProblemDetail handleExportUnavailable(ExportUnavailableException ex) {
+        // 503 = "try again later", which is accurate for a dependency outage
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, "Export service is currently unavailable");
+    }
+
+    @ExceptionHandler(ExportFailedException.class)
+    public ProblemDetail handleExportFailed(ExportFailedException ex) {
+        // 502 = "a service I depend on gave a bad answer". Don't leak its internals.
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_GATEWAY, "Export failed in the export service");
+    }
 }

@@ -15,3 +15,9 @@ management:
     web:
       exposure:
         include: health,info
+
+export-service:
+  # Env var override so Docker/Kubernetes can point to the real host later
+  base-url: ${EXPORT_SERVICE_URL:http://localhost:8082}
+  connect-timeout: 2s   # fail fast if the service is down
+  read-timeout: 30s
