@@ -28,6 +28,7 @@ dependencies {
 	implementation 'com.aspose:aspose-cells:24.10'
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 // Aspose uses java.awt classes internally (colors, fonts, images).
